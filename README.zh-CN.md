@@ -2,18 +2,19 @@
 
 [English](README.md) | 简体中文
 
-LogKit 为 iOS 和 macOS 上的 Swift 与 Objective-C 提供按分类记录日志的接口。Swift 的 `@Logger` 宏可以为类型创建日志通道。只有输出端或观察者接收当前级别时，日志消息才会在调用线程上求值。
+LogKit 为 iOS 和 macOS 上的 Swift 与 Objective-C 提供按分类记录日志的接口。只有输出端或观察者接收当前级别时，日志消息才会在调用线程上求值。
 
 ## 安装
 
-在 Xcode 或 Swift Package Manager 中添加 `https://github.com/BaiTu-iOS/LogKit.git`，选择 `LogKit` 产品。支持 iOS 15 和 macOS 12 起的系统。1.0 版的源码宏依赖 SwiftSyntax 604.0.0。
+在 Xcode 或 Swift Package Manager 中添加 `https://github.com/BaiTu-iOS/LogKit.git`，选择 `LogKit` 产品。支持 iOS 15 和 macOS 12 起的系统。
 
 ## Swift
 
 ```swift
 import LogKit
 
-@Logger("Network")
+private let log = LogChannel("Network")
+
 final class Connection {
     func didConnect() {
         log.info("连接成功")
@@ -21,7 +22,7 @@ final class Connection {
 }
 ```
 
-分类名必须是无插值的字符串字面量。普通类、结构体和 actor 会获得实例和静态 `log`，枚举只获得静态 `log`。泛型上下文以及 extension 中的嵌套类型会跳过静态属性。类型已有名为 `log` 的成员时，编译器会报错。也可以直接创建通道，例如 `let log = LogChannel("Network")`。
+LogKit 2.0 移除了 `@Logger` 和 SwiftSyntax 依赖。升级时，按上例将注解替换为文件级常量。同一文件内的实例方法和静态方法可共用 `log`。若有多个分类，请为各通道使用不同的常量名。曾使用预编译插件的项目还需从 **Other Swift Flags** 删除该插件对应的 `-load-plugin-executable` 参数组。
 
 ## 输出与订阅
 
@@ -65,17 +66,7 @@ LKLogConsole.shared.show(from: presenter)
 LK_LOG_INFO("Network", @"已连接到 %@", serverName);
 ```
 
-在 macOS 上运行 `swift test` 可验证日志运行时和宏展开。
-
-## 预编译宏（Apple Silicon Mac）
-
-使用 Xcode 27.2 (27B52) 的团队可以从 [1.0.0 发布页](https://github.com/BaiTu-iOS/LogKit/releases/tag/1.0.0) 下载预编译包，按发布页的 SHA-256 校验后，解压到工程的 `Vendor/LogKit`。在 Xcode 中将该目录作为本地 Swift Package 添加，选择 `LogKit` 产品。在每个使用 `@Logger` 的 target 的 **Other Swift Flags** 加入：
-
-```text
-$(inherited) -Xfrontend -load-plugin-executable -Xfrontend "$(SRCROOT)/Vendor/LogKit/Plugins/LogCompilerPlugin#LogCompilerPlugin"
-```
-
-包内包含相同版本的日志运行时源码，编译时直接执行随包提供的 macOS arm64 插件，无需下载或编译 SwiftSyntax。插件只在构建 Mac 上运行。普通 Git 地址安装仍走源码宏，两种方式选一种即可。升级 Xcode 时应重新验证插件兼容性。
+在 macOS 上运行 `swift test` 可验证日志运行时。
 
 ## Mars 文件日志引擎
 

@@ -10,7 +10,7 @@ import Foundation
 
 /// 绑定固定模块名的 Swift 日志入口，不可变且可跨线程共享。
 ///
-/// 在业务类型中声明 `private static let log = LogChannel("Network")`，使用 `Self.log.info("连接成功")`。
+/// 在文件顶部声明 `private let log = LogChannel("Network")`，在实例或静态方法中调用 `log.info("连接成功")`。
 /// 多个类型共用同一模块时也可复用模块内的文件级常量。构造只保存模块名，所有入口共用
 /// `LKLogCenter.shared()`；初始化、等级配置和停止由宿主统一管理，业务模块不重复启动后端。
 ///
