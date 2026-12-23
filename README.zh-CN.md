@@ -72,4 +72,6 @@ LK_LOG_INFO("Network", @"已连接到 %@", serverName);
 
 自 1.1.0 起，在 iOS 工程中添加 `LogKit` 产品会一并链接 Mars xlog，无需单独添加依赖。macOS 使用原有日志运行时。
 
+Mars 以 `libmars.a` 和头文件打包为 XCFramework。请移除宿主各配置中手动添加的 `-framework mars` 和 `mars.framework` 嵌入项，由 SwiftPM 自动链接。原有的 `#import <mars/xlog/appender.h>` 等引用无需修改。
+
 SwiftPM 下载锁定的 XCFramework ZIP 并校验 SHA-256。[mars-source 分支](https://github.com/BaiTu-iOS/LogKit/tree/mars-source) 保存 xlog 定制补丁、许可证和重建脚本。

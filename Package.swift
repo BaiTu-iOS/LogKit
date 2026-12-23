@@ -13,8 +13,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "mars",
-            url: "https://raw.githubusercontent.com/BaiTu-iOS/LogKit/868026acdf62b2ac17f70e60b6a054a3d84ed0fb/Vendor/Mars/mars.xcframework.zip",
-            checksum: "a5c154de826151fc8b46393c24b7ce20296667435803d6fd4f658506ff5ea4d3",
+            url: "https://raw.githubusercontent.com/BaiTu-iOS/LogKit/0cf284dd6d27eed386cb022019ec54fc467a16ef/Vendor/Mars/mars.xcframework.zip",
+            checksum: "cfcbbbdf92512fc672657e085fd0efbc2ec3216e0b41dcd35824e468d440082d",
         ),
         .target(name: "LogCore"),
         .target(

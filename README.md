@@ -71,4 +71,6 @@ Run `swift test` on macOS to verify the logging runtime.
 
 Starting with 1.1.0, the LogKit product links Mars xlog on iOS. macOS uses the existing logging runtime.
 
+Mars ships as `libmars.a` with headers in an XCFramework. Remove any manual `-framework mars` flags and `mars.framework` embed entries from the app target. SwiftPM links the library. Existing imports such as `#import <mars/xlog/appender.h>` stay unchanged.
+
 The binary target downloads the pinned XCFramework ZIP and verifies its SHA-256. The [mars-source branch](https://github.com/BaiTu-iOS/LogKit/tree/mars-source) contains the xlog patches, licenses and rebuild script.
